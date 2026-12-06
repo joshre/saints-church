@@ -1,0 +1,46 @@
+---
+layout: default
+title: "Past Worship Guides"
+description: "Past Sunday worship guides from Saints Church: the order of service, catechism, creed, songs and sermon text for each week."
+permalink: /worship-guide/archive/
+---
+{%- assign wg_copy = site.data.content.worship_guide -%}
+{%- assign wg_guides = site.worship_guides | sort: "sunday" | reverse -%}
+<main class="wg">
+  <article class="wg-card">
+    <header class="wg-cover wg-archive-cover">
+      <div class="wg-cover-top">
+        <span class="wg-label">{{ wg_copy.title }}</span>
+        <span class="wg-date">{{ wg_copy.archive_kicker }}</span>
+      </div>
+      <h1 class="wg-archive-title">{{ wg_copy.archive_title }}</h1>
+    </header>
+    <div class="wg-body">
+      <nav class="wg-resource-rows wg-archive-rows" aria-label="{{ wg_copy.archive_title }}">
+        {%- for wg_guide in wg_guides offset: 1 %}
+        {%- assign wg_sermon = "" -%}
+        {%- for wg_section in wg_guide.sections -%}
+          {%- for wg_it in wg_section.items -%}
+            {%- if wg_it.sermon and wg_sermon == "" -%}{%- assign wg_sermon = wg_it.sermon | strip -%}{%- endif -%}
+          {%- endfor -%}
+        {%- endfor %}
+        <a class="wg-resource-row wg-archive-row" href="{{ wg_guide.url }}">
+          <span class="wg-archive-row-text">
+            <span class="wg-archive-row-date">{{ wg_guide.sunday | date: "%B %-d, %Y" }}</span>
+            {%- if wg_sermon != "" %}
+            <span class="wg-archive-row-sermon">{{ wg_sermon | escape }}</span>
+            {%- endif %}
+          </span>
+          {% include chevron-right-icon.html class="wg-resource-chevron" %}
+        </a>
+        {%- else %}
+        <p class="wg-archive-empty">{{ wg_copy.archive_empty }}</p>
+        {%- endfor %}
+      </nav>
+      <a class="wg-button" href="/worship-guide/">
+        <span>{{ wg_copy.archive_current }}</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </article>
+</main>
