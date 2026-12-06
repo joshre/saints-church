@@ -4,10 +4,11 @@
 {%- else -%}
 <section class="wg-block" id="t{{ include.n }}">
   <h3 class="wg-title">{{ wg_copy.sermon }}</h3>
-  <div class="wg-big">{{ include.item.sermon | escape }}</div>
   {%- include worship-guide/sermon-post.html sunday=include.sunday -%}
   {%- if wg_post %}
   <div class="wg-sermon-card">{% include sermon-card.html post=wg_post %}</div>
+  {%- else %}
+  <div class="wg-big">{{ include.item.sermon | escape }}</div>
   {%- endif %}
   {%- comment %}noon a week later, so a DST change can't land the date on Saturday{% endcomment -%}
   {%- assign wg_next_at = include.sunday | date: "%s" | plus: 648000 -%}
