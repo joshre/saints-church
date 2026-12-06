@@ -60,6 +60,17 @@ layout: default
             <span aria-hidden="true" class="text-white/40">&middot;</span>
           {% endif %}
           <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" }}</time>
+          {%- assign sermon_guide = false -%}
+          {%- assign sermon_at = page.date | date: "%s" | plus: 0 -%}
+          {%- for g in site.worship_guides -%}
+            {%- assign g_start = g.sunday | date: "%s" | plus: 0 -%}
+            {%- assign g_end = g_start | plus: 604800 -%}
+            {%- if sermon_at >= g_start and sermon_at < g_end -%}{%- assign sermon_guide = g -%}{%- break -%}{%- endif -%}
+          {%- endfor %}
+          {% if sermon_guide %}
+            <span aria-hidden="true" class="text-white/40">&middot;</span>
+            <a href="{{ sermon_guide.url }}" class="text-white/90 transition-colors duration-200 hover:text-white">{{ site.data.content.worship_guide.sermon_page_link }}</a>
+          {% endif %}
           {% if page.duration %}
             <span aria-hidden="true" class="text-white/40">&middot;</span>
             <data value="{{ page.duration }}" itemprop="duration">{{ minutes }} min</data>

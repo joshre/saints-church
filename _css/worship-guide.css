@@ -392,3 +392,60 @@
     outline-offset: 2px;
   }
 }
+
+.wg-archive-link {
+  display: block;
+  margin-top: 20px;
+  color: var(--wg-link);
+  font: 500 16px/24px var(--font-sans);
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+
+  &:hover {
+    color: var(--wg-link-hover);
+  }
+}
+
+.wg-archive-title {
+  margin: 28px 0 8px;
+  font: 700 44px/1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.wg-archive-rows {
+  margin-top: 40px;
+}
+
+.wg-archive-row {
+  min-height: 68px;
+  padding: 10px 0;
+}
+
+.wg-archive-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wg-archive-row-date {
+  color: var(--wg-ink-2);
+  font: 500 13px/18px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.wg-archive-row-sermon {
+  font: 500 18px/24px var(--font-guardian);
+}
+
+.wg-archive-empty {
+  margin: 0;
+  padding: 16px 0;
+  color: var(--wg-ink-2);
+}
+
+.wg-sermon-card {
+  margin-top: 12px;
+  font-family: var(--font-sans);
+}

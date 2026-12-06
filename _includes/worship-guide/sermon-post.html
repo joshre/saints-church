@@ -1,0 +1,7 @@
+{%- assign wg_post = false -%}
+{%- assign wg_week_start = include.sunday | date: "%s" | plus: 0 -%}
+{%- assign wg_week_end = wg_week_start | plus: 604800 -%}
+{%- for wg_p in site.categories.sermon -%}
+  {%- assign wg_p_at = wg_p.date | date: "%s" | plus: 0 -%}
+  {%- if wg_p_at >= wg_week_start and wg_p_at < wg_week_end -%}{%- assign wg_post = wg_p -%}{%- break -%}{%- endif -%}
+{%- endfor -%}

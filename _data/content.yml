@@ -26,16 +26,6 @@ navigation:
     text: "Letter from the pastor"
     href: "/pastor-letter"
 
-moved:
-  enabled: true
-  until: "2026-12-06"
-  label: "New location"
-  starting: "Starting Sunday, Oct 25"
-  time: "9:30 AM"
-  cta: "Visit Us"
-  dismiss_aria: "Dismiss"
-  visit_note: "We’ve moved to the Concord Mennonite Church building at the end of Dutchtown Road. We’d love for you to join us!"
-
 header:
   title: '<span class="child">Where Jesus followers</span> Gather and Go'
   address: "10756 Dutchtown Rd, Knoxville, TN"
@@ -350,6 +340,12 @@ worship_guide:
   next_sunday: "Next Sunday"
   resources_title: "Resources"
   resources_all: "All resources"
+  archive_link: "Past worship guides"
+  sermon_page_link: "Worship guide"
+  archive_title: "Past worship guides"
+  archive_kicker: "Archive"
+  archive_current: "This week’s guide"
+  archive_empty: "Past guides will show up here after next week’s guide is posted."
   resources_links:
     - label: "Catechism"
       url: "/resources/#catechism"
