@@ -7,7 +7,7 @@
   <div class="wg-big">{{ include.item.sermon | escape }}</div>
   {%- include worship-guide/sermon-post.html sunday=include.sunday -%}
   {%- if wg_post %}
-  <a class="wg-sermon-link" href="{{ wg_post.url }}">{{ wg_copy.sermon_listen }}</a>
+  <div class="wg-sermon-card">{% include sermon-card.html post=wg_post %}</div>
   {%- endif %}
   {%- comment %}noon a week later, so a DST change can't land the date on Saturday{% endcomment -%}
   {%- assign wg_next_at = include.sunday | date: "%s" | plus: 648000 -%}
