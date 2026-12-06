@@ -18,12 +18,7 @@ permalink: /worship-guide/archive/
     <div class="wg-body">
       <nav class="wg-resource-rows wg-archive-rows" aria-label="{{ wg_copy.archive_title }}">
         {%- for wg_guide in wg_guides offset: 1 %}
-        {%- assign wg_sermon = "" -%}
-        {%- for wg_section in wg_guide.sections -%}
-          {%- for wg_it in wg_section.items -%}
-            {%- if wg_it.sermon and wg_sermon == "" -%}{%- assign wg_sermon = wg_it.sermon | strip -%}{%- endif -%}
-          {%- endfor -%}
-        {%- endfor %}
+        {%- include worship-guide/sermon-text.html guide=wg_guide %}
         <a class="wg-resource-row wg-archive-row" href="{{ wg_guide.url }}">
           <span class="wg-archive-row-text">
             <span class="wg-archive-row-date">{{ wg_guide.sunday | date: "%B %-d, %Y" }}</span>

@@ -1,10 +1,5 @@
 {%- assign wg_guide = include.guide -%}
-{%- assign wg_sermon = "" -%}
-{%- for wg_section in wg_guide.sections -%}
-  {%- for wg_it in wg_section.items -%}
-    {%- if wg_it.sermon and wg_sermon == "" -%}{%- assign wg_sermon = wg_it.sermon | strip -%}{%- endif -%}
-  {%- endfor -%}
-{%- endfor -%}
+{%- include worship-guide/sermon-text.html guide=wg_guide -%}
 {%- assign wg_book = wg_sermon -%}
 {%- assign wg_verse = "" -%}
 {%- if wg_sermon != "" -%}

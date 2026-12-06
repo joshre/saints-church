@@ -444,3 +444,17 @@
   padding: 16px 0;
   color: var(--wg-ink-2);
 }
+
+.wg-sermon-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--wg-link);
+  font: 500 16px/24px var(--font-sans);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+
+  &:hover {
+    color: var(--wg-link-hover);
+  }
+}
