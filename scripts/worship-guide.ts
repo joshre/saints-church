@@ -416,7 +416,7 @@ function printData(date: string): void {
         return [{ type: 'creed', title: creed.title, text: creed.text.trim() }];
       }
       if ('prayer' in item)
-        return [{ type: 'prayer', ref: item.prayer.replace(/^psalms?\s+/i, '') }];
+        return [{ type: 'prayer', ref: item.prayer.replace(/^psalms?\b\s*/i, '') }];
       if ('communion' in item) return [{ type: 'communion', title: item.communion }];
       if ('sermon' in item) return [{ type: 'sermon', text: item.sermon }];
       const label = 'custom' in item ? item.custom.title : (item.title ?? item.include);
