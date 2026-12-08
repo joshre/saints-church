@@ -12,11 +12,6 @@ stanzas:
       And Heaven and nature sing
       And Heaven and Heaven,
       And nature sing
-  - refrain: true
-    lines: |
-      We will sing, sing, sing
-      Joy to the world,
-      We will sing, sing, sing
   - number: 2
     lines: |
       Joy to the world the Savior reigns,
