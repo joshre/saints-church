@@ -1,0 +1,29 @@
+---
+title: "Go Tell It on the Mountain"
+writers: "David Ray, John W. Work Jr."
+ccli: 7247623
+stanzas:
+  - number: 1
+    lines: |
+      While shepherds kept their watching
+      O’er silent flocks by night
+      Behold throughout the heavens
+      There shone a holy light
+  - refrain: true
+    lines: |
+      Go tell it on the mountain
+      Over the hills and everywhere
+      Go tell it on the mountain
+      That Jesus Christ is born
+  - number: 2
+    lines: |
+      The shepherds feared and trembled
+      When, lo, above the earth
+      Rang out the angel chorus
+      That hailed our Savior’s birth
+  - number: 3
+    lines: |
+      Down in a lowly manger
+      The humble Christ was born
+      And God sent us salvation
+      That blessed Christmas morn
