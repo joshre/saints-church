@@ -10,8 +10,9 @@
   {%- else %}
   <div class="wg-big">{{ include.item.sermon | escape }}</div>
   {%- endif %}
-  {%- comment %}noon a week later, so a DST change can't land the date on Saturday{% endcomment -%}
-  {%- assign wg_next_at = include.sunday | date: "%s" | plus: 648000 -%}
+  {%- comment %}noon on the Sunday after the service, so a DST change can't land the date on Saturday{% endcomment -%}
+  {%- assign wg_next_in = include.sunday | date: "%w" | times: -1 | plus: 7 | times: 86400 | plus: 43200 -%}
+  {%- assign wg_next_at = include.sunday | date: "%s" | plus: wg_next_in -%}
   {%- assign wg_next_day = wg_next_at | date: "%Y-%m-%d" -%}
   {%- assign wg_next_text = site.data.sermon_schedule[wg_next_day] -%}
   {%- if wg_next_text %}

@@ -14,17 +14,29 @@
   {%- assign wg_book = wg_guide.sunday | date: "%B" -%}
   {%- assign wg_verse = wg_guide.sunday | date: "%-d" -%}
 {%- endif -%}
-<header class="wg-cover">
+<header class="wg-cover{% if wg_guide.cover_title %} wg-cover-titled{% endif %}">
   <div class="wg-cover-top">
     <h1 class="wg-label">{{ site.data.content.worship_guide.title }}</h1>
     <span class="wg-date">{{ wg_guide.sunday | date: "%m.%d.%y" }}</span>
   </div>
+  {%- if wg_guide.cover_title %}
+  <div class="wg-cover-name">
+    {%- if wg_guide.cover_title_svg %}
+    <span class="sr-only">{{ wg_guide.cover_title | escape }}</span>
+    {% include worship-guide/titles/{{ wg_guide.cover_title_svg }}.svg %}
+    {%- else %}
+    {{ wg_guide.cover_title | escape }}
+    {%- endif %}
+  </div>
+  <div class="wg-cover-text"><span>{{ wg_book | escape }}</span> {{ wg_verse | escape }}</div>
+  {%- else %}
   <div class="wg-hero">
     <div class="wg-hero-book" style="--wg-chars: {{ wg_book.size }}">{{ wg_book | escape }}</div>
     {%- if wg_verse != "" %}
     <div class="wg-hero-verse" style="--wg-chars: {{ wg_verse.size }}">{{ wg_verse | escape }}</div>
     {%- endif %}
   </div>
+  {%- endif %}
   <nav class="wg-toc" aria-label="{{ site.data.content.worship_guide.order_of_service }}">
     {%- assign wg_n = 0 -%}
     {%- for wg_section in wg_guide.sections -%}

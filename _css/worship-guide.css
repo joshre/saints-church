@@ -76,6 +76,47 @@
   white-space: nowrap;
 }
 
+.wg-cover-titled {
+  background: none;
+  color: var(--wg-ink);
+
+  .wg-cover-top {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .wg-toc {
+    padding-top: 24px;
+  }
+}
+
+.wg-cover-name {
+  max-width: 500px;
+  margin-top: 40px;
+  font: 700 44px/1 var(--font-display);
+  letter-spacing: -0.035em;
+
+  svg {
+    display: block;
+    width: 97%;
+    height: auto;
+  }
+
+  .wg-cover-lead {
+    fill: var(--wg-link);
+  }
+}
+
+.wg-cover-text {
+  margin-top: 96px;
+  font: 700 24px/1 var(--font-display);
+  letter-spacing: -0.025em;
+
+  span {
+    color: var(--wg-link);
+  }
+}
+
 .wg-toc {
   display: flex;
   flex-direction: column;

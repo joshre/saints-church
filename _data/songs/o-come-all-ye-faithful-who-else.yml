@@ -1,0 +1,49 @@
+---
+title: "O Come All Ye Faithful / Who Else"
+writers: "C. Frederick Oakeley, John Francis Wade, Abbie Gamboa, Josiah Funderburk, Zac Rowe"
+stanzas:
+  - number: 1
+    lines: |
+      O come, all ye faithful, joyful and triumphant,
+      O come ye, O come ye to Bethlehem!
+      Come, and behold Him, born the King of angels!
+  - refrain: true
+    lines: |
+      O come, let us adore Him
+      O come, let us adore Him
+      O come, let us adore Him, Christ, the Lord!
+  - number: 2
+    lines: |
+      Sing, choirs of angels; sing in exultation;
+      Sing, all ye citizens of heav’n above!
+      Glory to God, all glory in the highest!
+  - number: 3
+    lines: |
+      Yea, Lord, we greet Thee, born this happy morning;
+      Jesus, to Thee be all glory giv’n!
+      Word of the Father, now in flesh appearing!
+  - lines: |
+      Lamb of God, anointed one
+      Who was and is and is to come
+      Seated on the throne above
+      Holy, holy
+
+      Righteous One who shed His blood
+      You proved to us the Father’s love
+      Jesus Christ, be lifted up
+      Holy, holy
+  - refrain: true
+    lines: |
+      Who else is worthy? Who else is worthy?
+      There is no one, only You, Jesus
+      Who else is worthy? Who else is worthy?
+      There is no one, only You, Jesus
+      There is no one, only You, Jesus
+  - lines: |
+      For He alone is worthy
+      For He alone is worthy
+      For He alone is worthy, Christ the Lord
+  - lines: |
+      We’ll give You all the glory
+      We’ll give You all the glory
+      We’ll give You all the glory, Christ the Lord
