@@ -64,6 +64,9 @@ interface GuideSection {
 
 interface Guide {
   sunday: string | Date;
+  cover_title?: string;
+  cover_lead?: string;
+  cover_kern?: Record<'lead' | 'title', Record<number, number>>;
   sections: GuideSection[];
 }
 
@@ -370,6 +373,17 @@ function buildNew(planFile: string, lyricsDir: string | undefined, force: boolea
   if (missing.length > 0 || blank.length > 0) process.exitCode = 2;
 }
 
+function nextSunday(date: string): { date: string; text: string } | null {
+  const day = new Date(`${date}T12:00:00Z`);
+  day.setUTCDate(day.getUTCDate() + 7 - day.getUTCDay());
+  const next = day.toISOString().slice(0, 10);
+  const schedule = loadYaml<Record<string, string>>(
+    path.join(ROOT, '_data', 'sermon_schedule.yml'),
+  );
+  const text = schedule[next];
+  return text ? { date: longDate(next).replace(/, \d+$/, ''), text } : null;
+}
+
 function printData(date: string): void {
   const source = fs.readFileSync(path.join(GUIDES_DIR, `${date}.md`), 'utf8');
   const guide = yaml.load(source.split(/^---$/m)[1]) as Guide;
@@ -419,7 +433,10 @@ function printData(date: string): void {
         return [{ type: 'prayer', ref: item.prayer.replace(/^psalms?\b\s*/i, '') }];
       if ('communion' in item) return [{ type: 'communion', title: item.communion }];
       if ('sermon' in item) return [{ type: 'sermon', text: item.sermon }];
-      const label = 'custom' in item ? item.custom.title : (item.title ?? item.include);
+      if ('custom' in item) {
+        return [{ type: 'custom', title: item.custom.title, meta: item.custom.meta ?? null }];
+      }
+      const label = item.title ?? item.include;
       console.error(`warning: the print guide has no item for "${label}"; left it out`);
       return [];
     }),
@@ -429,9 +446,13 @@ function printData(date: string): void {
 
   const data = {
     dateLabel: longDate(date, true),
+    coverTitle: guide.cover_title,
+    coverLead: guide.cover_lead,
+    coverKern: guide.cover_kern,
     resourcesUrl: `${config.url.replace(/^https?:\/\//, '')}/resources`,
     resourcesList: content.worship_guide.resources_list.split(' · '),
     parts,
+    next: nextSunday(date),
     sermonNotes: 'attached',
   };
   console.log(JSON.stringify(data, null, 1));
