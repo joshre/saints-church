@@ -7,8 +7,10 @@ import { initDisclosureMenus } from './menu';
 import { initMobileNav } from './nav';
 import { initSermonArchive } from './sermons';
 import { initTranscriptionEnhancements } from './transcription';
+import { initWorshipGuidePanel } from './worship-guide-panel';
 
 function initAll(): void {
+  initWorshipGuidePanel();
   initScrollAnimations();
   initMobileNav();
   initDisclosureMenus();
