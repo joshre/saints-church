@@ -14,6 +14,8 @@ export function initWorshipGuidePanel(): void {
   const easternIsoDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' });
   const today = (): string => easternIsoDate.format(new Date());
 
+  const guideLink = panel.querySelector('a');
+
   const updateVisibility = (): void => {
     const date = today();
     const showPanel = guideDates.has(date) && dismissedOn !== date;
@@ -21,6 +23,7 @@ export function initWorshipGuidePanel(): void {
       document.getElementById('main-content')?.focus({ preventScroll: true });
     }
     panel.hidden = !showPanel;
+    if (showPanel) guideLink?.setAttribute('href', `${panel.dataset.root}${date}/`);
   };
 
   updateVisibility();
