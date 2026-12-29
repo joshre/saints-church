@@ -1,8 +1,8 @@
-export function initWorshipGuideBanner(): void {
-  const banner = document.getElementById('worship-guide-banner');
-  if (!banner) return;
+export function initWorshipGuidePanel(): void {
+  const panel = document.getElementById('worship-guide-panel');
+  if (!panel) return;
 
-  const guideDates = new Set(banner.dataset.dates?.trim().split(' '));
+  const guideDates = new Set(panel.dataset.dates?.trim().split(' '));
   const dismissalKey = 'worship-guide-dismissed-on';
   let dismissedOn: string | null = null;
   try {
@@ -17,14 +17,14 @@ export function initWorshipGuideBanner(): void {
   const updateVisibility = (): void => {
     const date = today();
     const showPanel = guideDates.has(date) && dismissedOn !== date;
-    if (!showPanel && banner.contains(document.activeElement)) {
+    if (!showPanel && panel.contains(document.activeElement)) {
       document.getElementById('main-content')?.focus({ preventScroll: true });
     }
-    banner.hidden = !showPanel;
+    panel.hidden = !showPanel;
   };
 
   updateVisibility();
-  banner.querySelector('[data-dismiss-worship-guide]')?.addEventListener('click', () => {
+  panel.querySelector('[data-dismiss-worship-guide]')?.addEventListener('click', () => {
     dismissedOn = today();
     updateVisibility();
     try {

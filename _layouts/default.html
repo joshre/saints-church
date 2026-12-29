@@ -168,7 +168,7 @@
     {{ content }}
     {% include footer.html %}
     {% include visit-modal.html %}
-    {% unless page.url contains '/worship-guide/' %}{% include worship-guide-banner.html %}{% endunless %}
+    {% unless page.url contains '/worship-guide/' %}{% include worship-guide-panel.html %}{% endunless %}
     
     <!-- Bundled JS with Tailwind Elements and animations -->
     <script src="{{ '/js/site.min.js?v=' | append: build_time }}"></script>
